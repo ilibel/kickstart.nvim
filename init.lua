@@ -772,7 +772,8 @@ do
     -- But for many setups, the LSP (`rust_analyzer`) will work just fine
     -- rust_analyzer = {},
 
-    ruby_lsp = {},
+    -- ruby_lsp = {},
+    kotlin_lsp = {},
 
     stylua = {}, -- Used to format Lua code
 
@@ -859,6 +860,7 @@ do
       local enabled_filetypes = {
         -- lua = true,
         -- python = true,
+        kotlin = true, -- formatted by kotlin_lsp (LSP fallback)
       }
       if enabled_filetypes[vim.bo[bufnr].filetype] then
         return { timeout_ms = 500 }
@@ -979,7 +981,7 @@ do
   vim.pack.add { { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
 
   -- Ensure basic parsers are installed
-  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'elixir', 'javascript', 'vim', 'vimdoc' }
+  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'elixir', 'javascript', 'vim', 'vimdoc', 'kotlin' }
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer
