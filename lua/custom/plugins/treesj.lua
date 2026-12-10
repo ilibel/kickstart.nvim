@@ -1,9 +1,8 @@
-return {
-  'Wansmer/treesj',
-  keys = { '<space>m', '<space>j', '<space>s' },
-  dependencies = { 'nvim-treesitter/nvim-treesitter' }, -- if you install parsers with `nvim-treesitter`
-  config = function()
-    require('treesj').setup {--[[ your config ]]
-    }
-  end,
+-- https://github.com/Wansmer/treesj
+-- Default keymaps: <space>m (toggle), <space>j (join), <space>s (split)
+-- Requires nvim-treesitter, which is added in init.lua
+
+vim.pack.add { 'https://github.com/Wansmer/treesj' }
+
+require('treesj').setup {--[[ your config ]]
 }
